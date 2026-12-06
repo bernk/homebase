@@ -24,11 +24,13 @@ create table if not exists public.listings (
   updated_at  timestamptz not null default now()
 );
 
--- One row per listing per site. Lets us upsert instead of creating duplicates
--- when either of you saves the same place twice.
+-- One row per listing per site, so re-saving the same place upserts instead of
+-- duplicating. This MUST be a non-partial unique index: the extension upserts
+-- with ON CONFLICT (source, source_id), and Postgres can't infer a partial index
+-- as the conflict target. Listings without a source_id are still saved as
+-- separate rows, since NULLs never collide in a unique index.
 create unique index if not exists listings_source_source_id_key
-  on public.listings (source, source_id)
-  where source_id is not null;
+  on public.listings (source, source_id);
 
 -- keep updated_at fresh
 create or replace function public.touch_updated_at()
