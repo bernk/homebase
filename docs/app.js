@@ -10,8 +10,22 @@
   const showView = (name) =>
     ["connect", "auth", "app"].forEach((v) => show($("#" + v), v === name));
 
-  // ---- config + session (localStorage) ----------------------------------
-  const getCfg = () => { try { return JSON.parse(localStorage.getItem(LS_CFG)); } catch { return null; } };
+  // ---- config + session --------------------------------------------------
+  // Config comes from a committed config.js (window.HB_CONFIG) if it's filled
+  // in — so the dashboard just works on any browser with no setup. If that
+  // file is absent or still has placeholders, we fall back to the connect form
+  // (values then kept in this browser's localStorage).
+  const bakedCfg = () => {
+    const c = window.HB_CONFIG;
+    if (!c) return null;
+    const url = (c.SUPABASE_URL || "").trim().replace(/\/+$/, "");
+    const key = (c.SUPABASE_ANON_KEY || "").trim();
+    if (!/^https:\/\/[^/]+\.supabase\.co$/.test(url)) return null;
+    if (!key || /^YOUR[-_]/i.test(key)) return null;
+    return { url, key };
+  };
+  const storedCfg = () => { try { return JSON.parse(localStorage.getItem(LS_CFG)); } catch { return null; } };
+  const getCfg = () => bakedCfg() || storedCfg();
   const setCfg = (c) => localStorage.setItem(LS_CFG, JSON.stringify(c));
   const getSess = () => { try { return JSON.parse(localStorage.getItem(LS_SESS)); } catch { return null; } };
   const setSess = (s) => localStorage.setItem(LS_SESS, JSON.stringify(s));
@@ -240,6 +254,8 @@
   ["#f-status", "#f-source", "#f-sort"].forEach((s) => $(s).addEventListener("change", render));
 
   async function boot() {
+    // When config is baked into config.js there's no "other project" to pick.
+    show($("#reset-cfg"), !bakedCfg());
     if (!getCfg()) { showView("connect"); return; }
     const token = await freshToken();
     if (!token) { showView("auth"); return; }
