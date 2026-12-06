@@ -54,13 +54,18 @@ the existing row rather than duplicating it.
 
 ## Dashboard
 
-A static browsing UI lives in [`dashboard/`](dashboard/) — cards with photo,
+A static browsing UI lives in [`docs/`](docs/) — cards with photo,
 price, specs and a link back to the listing, plus status/notes editing and
 filter/sort. It talks straight to Supabase from the browser (no server), so it
 can be:
 
-- **opened locally** — just open `dashboard/index.html` in a browser, or
+- **opened locally** — just open `docs/index.html` in a browser, or
 - **hosted on GitHub Pages / Vercel / Netlify** — it's only static files.
+
+For GitHub Pages: **Settings → Pages → Branch `main`, Folder `/docs`**. Pages
+serves the `docs/` contents at the site root, so the dashboard lands at
+`https://<user>.github.io/homebase/`. (The folder is named `docs` only because
+Pages' branch deploy accepts just `/` or `/docs` — it's the dashboard app.)
 
 On first load it asks for your Supabase URL + anon key and keeps them in the
 browser's `localStorage`, so **no keys are committed to the repo** even when the
@@ -92,6 +97,6 @@ Then add its host to `host_permissions` in `manifest.json`. Prefer JSON-LD /
 ## Roadmap ideas
 
 - Context-menu "Save listing" (right-click) in addition to the popup.
-- ~~A web dashboard to browse/filter/compare saved listings~~ — done (`dashboard/`).
+- ~~A web dashboard to browse/filter/compare saved listings~~ — done (`docs/`).
 - Firefox packaging (minor manifest tweaks).
 - Image upload to Supabase Storage instead of hotlinking.
