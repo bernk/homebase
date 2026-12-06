@@ -6,7 +6,8 @@
   "permissions": ["activeTab", "scripting", "storage"],
   "host_permissions": [
     "*://*.craigslist.org/*",
-    "*://*.facebook.com/*"
+    "*://*.facebook.com/*",
+    "*://*.rew.ca/*"
   ],
   "action": {
     "default_title": "Save this listing",

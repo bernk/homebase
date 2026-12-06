@@ -91,7 +91,53 @@
     }
   };
 
-  const ADAPTERS = [craigslist, facebook];
+  const rew = {
+    id: "rew",
+    match: (h) => /(^|\.)rew\.ca$/.test(h),
+    // REW serves clean JSON-LD + og: metadata and static HTML, so prefer those.
+    // Works for both rentals (/rentals/<id>/…) and sales (/properties/<id>/…).
+    extract: () => {
+      const residence =
+        jsonLd().find((x) => x && (x.address || /Residence|Place|Apartment|House/i.test(x["@type"] || ""))) || {};
+      const addr = residence.address || {};
+      const ogTitle = meta("og:title");
+      // Visible stat chips like "3 Bed", "1 Bath", "1221 Sqft".
+      const statsText = [...document.querySelectorAll("li")]
+        .map((e) => e.textContent.trim())
+        .filter((t) => t.length < 40 && /\b(bed|bath|sqft|sq\s?ft)\b/i.test(t))
+        .join(" | ");
+      const priceText =
+        [...document.querySelectorAll("*")]
+          .filter((e) => e.childNodes.length === 1)
+          .map((e) => e.textContent.trim())
+          .find((t) => /^\$[\d,]+(?:\.\d{2})?\s*(?:\/\s*month)?$/i.test(t)) || null;
+      // The real listing photos live on assets-listings.rew.ca; og:image is a
+      // generic share-preview placeholder, so only fall back to it.
+      const listingImg = [...document.querySelectorAll("img")]
+        .map((i) => i.currentSrc || i.src || i.getAttribute("data-src"))
+        .find((s) => s && /assets-listings\.rew\.ca/.test(s));
+      // The remarks block is the longest free-text paragraph on the page;
+      // everything else (safety notice, MLS boilerplate) is much shorter.
+      const description = [...document.querySelectorAll("p")]
+        .map((p) => p.textContent.trim())
+        .reduce((a, b) => (b.length > a.length ? b : a), "");
+      return {
+        source: "rew",
+        source_id: location.pathname.match(/\/(?:rentals|properties)\/(\d+)/)?.[1] || null,
+        url: (attr('link[rel="canonical"]', "href") || location.href).split("?")[0],
+        title: residence.name || ogTitle,
+        price: priceFrom(priceText) ?? priceFrom(ogTitle),
+        location: [addr.addressLocality, addr.addressRegion].filter(Boolean).join(", ") || null,
+        beds: bedsFrom(statsText) ?? bedsFrom(ogTitle),
+        baths: bathsFrom(statsText),
+        sqft: sqftFrom(statsText),
+        image_url: listingImg || meta("og:image"),
+        description: description.slice(0, 4000)
+      };
+    }
+  };
+
+  const ADAPTERS = [craigslist, facebook, rew];
 
   // ---- run ----------------------------------------------------------------
   const adapter = ADAPTERS.find((a) => a.match(location.hostname));

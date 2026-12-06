@@ -1,8 +1,9 @@
 # Homebase
 
 A browser extension for you and your partner to save rental listings to one
-shared database with a single click. Starts with **Craigslist** and **Facebook
-Marketplace**; adding more sites (including sales listings) is one small file each.
+shared database with a single click. Supports **Craigslist**, **Facebook
+Marketplace**, and **REW** (rew.ca, rentals + sales); adding more sites is one
+small adapter each.
 
 ## How it works
 
