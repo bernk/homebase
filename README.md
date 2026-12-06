@@ -52,6 +52,21 @@ data — so this is safe to share between the two of you.
 passed), `notes`, `saved_by`, timestamps. Re-saving the same listing **updates**
 the existing row rather than duplicating it.
 
+## Dashboard
+
+A static browsing UI lives in [`dashboard/`](dashboard/) — cards with photo,
+price, specs and a link back to the listing, plus status/notes editing and
+filter/sort. It talks straight to Supabase from the browser (no server), so it
+can be:
+
+- **opened locally** — just open `dashboard/index.html` in a browser, or
+- **hosted on GitHub Pages / Vercel / Netlify** — it's only static files.
+
+On first load it asks for your Supabase URL + anon key and keeps them in the
+browser's `localStorage`, so **no keys are committed to the repo** even when the
+page is hosted publicly. Your data stays protected by Row Level Security — a
+visitor sees nothing until they sign in with a valid account.
+
 ## Adding a new site
 
 In `extension/src/content/extract.js`, add to `ADAPTERS`:
@@ -77,6 +92,6 @@ Then add its host to `host_permissions` in `manifest.json`. Prefer JSON-LD /
 ## Roadmap ideas
 
 - Context-menu "Save listing" (right-click) in addition to the popup.
-- A small Vercel web dashboard to browse/filter/compare saved listings.
+- ~~A web dashboard to browse/filter/compare saved listings~~ — done (`dashboard/`).
 - Firefox packaging (minor manifest tweaks).
 - Image upload to Supabase Storage instead of hotlinking.

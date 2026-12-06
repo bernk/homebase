@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Homebase — Listings</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 1. Connect: enter Supabase URL + anon key (saved to this browser only) -->
+  <section id="connect" class="view center hidden">
+    <div class="card pad">
+      <h1>Homebase</h1>
+      <p class="muted">Connect to your Supabase project. These stay in this browser
+        (localStorage) and are never sent anywhere but Supabase.</p>
+      <form id="connect-form">
+        <label>Supabase URL
+          <input id="cfg-url" type="url" placeholder="https://xxxxxxxx.supabase.co" required />
+        </label>
+        <label>Anon / publishable key
+          <input id="cfg-key" type="text" placeholder="eyJ… or sb_publishable_…" required />
+        </label>
+        <button type="submit">Connect</button>
+      </form>
+      <p id="connect-error" class="error"></p>
+    </div>
+  </section>
+
+  <!-- 2. Sign in -->
+  <section id="auth" class="view center hidden">
+    <div class="card pad">
+      <h1>Homebase</h1>
+      <form id="login">
+        <input id="email" type="email" placeholder="email" autocomplete="username" required />
+        <input id="password" type="password" placeholder="password" autocomplete="current-password" required />
+        <button type="submit">Sign in</button>
+      </form>
+      <p id="auth-error" class="error"></p>
+      <button id="reset-cfg" class="link">use a different project</button>
+    </div>
+  </section>
+
+  <!-- 3. Listings -->
+  <section id="app" class="view hidden">
+    <header class="bar">
+      <strong>Homebase</strong>
+      <div class="controls">
+        <select id="f-status">
+          <option value="">All statuses</option>
+          <option value="new">New</option>
+          <option value="interested">Interested</option>
+          <option value="toured">Toured</option>
+          <option value="passed">Passed</option>
+        </select>
+        <select id="f-source"><option value="">All sources</option></select>
+        <select id="f-sort">
+          <option value="created_desc">Newest first</option>
+          <option value="created_asc">Oldest first</option>
+          <option value="price_asc">Price ↑</option>
+          <option value="price_desc">Price ↓</option>
+        </select>
+        <span id="count" class="muted"></span>
+        <span class="spacer"></span>
+        <span id="who" class="muted"></span>
+        <button id="refresh" class="link">refresh</button>
+        <button id="signout" class="link">sign out</button>
+      </div>
+    </header>
+    <main id="grid" class="grid"></main>
+    <p id="empty" class="muted center hidden">No listings match these filters.</p>
+    <p id="load-error" class="error center"></p>
+  </section>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
