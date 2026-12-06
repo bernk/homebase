@@ -42,6 +42,9 @@ Settings → API). The anon key is meant to be public — RLS is what protects t
 data — so this is safe to share between the two of you.
 
 ### 4. Load it in Chrome
+> Don't have the code locally? [Download the repo as a zip](https://github.com/bernk/homebase/archive/refs/heads/main.zip)
+> and unzip it — the extension is the `extension/` folder. (The dashboard also
+> has a **download extension** link in its header.)
 1. Go to `chrome://extensions`, turn on **Developer mode**.
 2. **Load unpacked** → select the `extension/` folder.
 3. Pin it, open a Craigslist or FB Marketplace listing, click the button, sign in.
