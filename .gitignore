@@ -1,0 +1,6 @@
+# Your Supabase URL + anon key live here — keep it out of git.
+extension/src/config.js
+
+# OS / editor noise
+.DS_Store
+node_modules/

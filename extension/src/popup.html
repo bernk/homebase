@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="popup.css" />
+  <title>Homebase</title>
+</head>
+<body>
+  <!-- config.js sets window.RS_CONFIG (copied from config.example.js) -->
+  <script src="config.js"></script>
+
+  <!-- Sign-in -->
+  <section id="auth" class="view hidden">
+    <h1>Homebase</h1>
+    <form id="login">
+      <input id="email" type="email" placeholder="email" autocomplete="username" required />
+      <input id="password" type="password" placeholder="password" autocomplete="current-password" required />
+      <button type="submit">Sign in</button>
+    </form>
+    <p id="auth-error" class="error"></p>
+  </section>
+
+  <!-- Save a listing -->
+  <section id="main" class="view hidden">
+    <header>
+      <span id="who"></span>
+      <button id="signout" class="link">sign out</button>
+    </header>
+
+    <div id="unsupported" class="note hidden">
+      This page isn't a supported listing. Open a Craigslist or Facebook
+      Marketplace listing and try again.
+    </div>
+
+    <form id="listing" class="hidden">
+      <label>Title <input name="title" /></label>
+      <div class="row">
+        <label>Price <input name="price" inputmode="decimal" /></label>
+        <label>Sqft <input name="sqft" inputmode="numeric" /></label>
+      </div>
+      <div class="row">
+        <label>Beds <input name="beds" inputmode="decimal" /></label>
+        <label>Baths <input name="baths" inputmode="decimal" /></label>
+      </div>
+      <label>Location <input name="location" /></label>
+      <label>Status
+        <select name="status">
+          <option value="new">New</option>
+          <option value="interested">Interested</option>
+          <option value="toured">Toured</option>
+          <option value="passed">Passed</option>
+        </select>
+      </label>
+      <label>Notes <textarea name="notes" rows="2"></textarea></label>
+      <input type="hidden" name="url" />
+      <input type="hidden" name="source" />
+      <input type="hidden" name="source_id" />
+      <input type="hidden" name="image_url" />
+      <input type="hidden" name="description" />
+      <button type="submit" id="save">Save to database</button>
+    </form>
+
+    <p id="status-msg" class="status"></p>
+
+    <div id="recent">
+      <h2>Recently saved</h2>
+      <ul id="recent-list"></ul>
+    </div>
+  </section>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

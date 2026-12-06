@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Homebase",
+  "version": "0.1.0",
+  "description": "Save rental listings to a shared database with one click.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": [
+    "*://*.craigslist.org/*",
+    "*://*.facebook.com/*"
+  ],
+  "action": {
+    "default_title": "Save this listing",
+    "default_popup": "src/popup.html"
+  },
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  }
+}
