@@ -123,6 +123,7 @@
   function card(l) {
     const node = document.createElement("article");
     node.className = "card listing";
+    node.dataset.status = l.status || "new";
 
     const img = document.createElement(l.image_url ? "img" : "div");
     img.className = "thumb" + (l.image_url ? "" : " ph");
@@ -173,7 +174,7 @@
       if (l.status === st) o.selected = true; sel.appendChild(o);
     }
     sel.addEventListener("change", async () => {
-      try { await patchListing(l.id, { status: sel.value }); l.status = sel.value; flash(sel); }
+      try { await patchListing(l.id, { status: sel.value }); l.status = sel.value; node.dataset.status = sel.value; flash(sel); }
       catch (e) { alert("Could not update status: " + e.message); }
     });
     const del = document.createElement("button");

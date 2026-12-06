@@ -30,7 +30,14 @@ button.link, a.link { background: none; border: 0; color: var(--muted); padding:
 /* grid */
 .grid { display: grid; gap: 14px; padding: 16px;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-.listing { display: flex; flex-direction: column; overflow: hidden; }
+.listing { display: flex; flex-direction: column; overflow: hidden; border-left: 4px solid transparent; transition: opacity .2s, border-color .2s; }
+/* subtle at-a-glance status accent */
+.listing[data-status="new"]        { border-left-color: #94a3b8; } /* slate  */
+.listing[data-status="interested"] { border-left-color: #2563eb; } /* blue   */
+.listing[data-status="contacted"]  { border-left-color: #d97706; } /* amber  */
+.listing[data-status="toured"]     { border-left-color: #7c3aed; } /* violet */
+.listing[data-status="passed"]     { border-left-color: #ef4444; opacity: .55; } /* red, dimmed */
+.listing[data-status="passed"]:hover { opacity: 1; }
 .listing .thumb { aspect-ratio: 4/3; width: 100%; object-fit: cover; background: #eef0f3; }
 .listing .thumb.ph { display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 12px; }
 .listing .body { padding: 12px; display: flex; flex-direction: column; gap: 6px; }
