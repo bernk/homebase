@@ -5,6 +5,6 @@
 // and the dashboard works on any browser with zero setup. Leave the placeholders
 // and the dashboard falls back to asking for them once per browser.
 window.HB_CONFIG = {
-  SUPABASE_URL: "https://YOUR-PROJECT.supabase.co",
-  SUPABASE_ANON_KEY: "YOUR-ANON-KEY"
+  SUPABASE_URL: "https://uibjgciblorufmzpvmts.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_UDkQCdRLkPE2JhpBtG4idg_cniiT0PP"
 };
