@@ -35,6 +35,7 @@ button.link { background: none; color: var(--muted); padding: 2px 4px; text-deco
 .listing .thumb.ph { display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 12px; }
 .listing .body { padding: 12px; display: flex; flex-direction: column; gap: 6px; }
 .listing .price { font-size: 17px; font-weight: 600; }
+.listing .price .ppsf { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 6px; }
 .listing .title { font-weight: 500; line-height: 1.3; }
 .listing .title a { color: var(--fg); text-decoration: none; }
 .listing .title a:hover { text-decoration: underline; }

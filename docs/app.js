@@ -91,7 +91,7 @@
 
   // ---- rendering ----------------------------------------------------------
   let ALL = [];
-  const STATUSES = ["new", "interested", "toured", "passed"];
+  const STATUSES = ["new", "interested", "contacted", "toured", "passed"];
 
   const fmtPrice = (p) => (p == null ? "" : "$" + Number(p).toLocaleString());
   const fmtSpecs = (l) => {
@@ -101,6 +101,7 @@
     if (l.sqft != null) bits.push(`${Number(l.sqft).toLocaleString()} sqft`);
     return bits.join(" · ");
   };
+  const fmtPpsf = (l) => (l.price != null && l.sqft ? `$${(l.price / l.sqft).toFixed(2)}/sqft` : "");
   const fmtDate = (s) => (s ? new Date(s).toLocaleDateString() : "");
 
   function applyFilters() {
@@ -135,6 +136,8 @@
 
     const price = document.createElement("div");
     price.className = "price"; price.textContent = fmtPrice(l.price) || "—";
+    const ppsf = fmtPpsf(l);
+    if (ppsf) { const sub = document.createElement("span"); sub.className = "ppsf"; sub.textContent = ppsf; price.appendChild(sub); }
 
     const title = document.createElement("div");
     title.className = "title";
