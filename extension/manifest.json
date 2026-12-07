@@ -16,5 +16,14 @@
   "background": {
     "service_worker": "src/background.js",
     "type": "module"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+H",
+        "mac": "MacCtrl+Shift+H"
+      },
+      "description": "Save the current listing to Homebase"
+    }
   }
 }

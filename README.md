@@ -49,6 +49,9 @@ data — so this is safe to share between the two of you.
 2. **Load unpacked** → select the `extension/` folder.
 3. Pin it, open a Craigslist or FB Marketplace listing, click the button, sign in.
 
+**Keyboard shortcut:** `Ctrl+Shift+H` (`Control+Shift+H` on Mac) opens the popup
+and saves the current listing. Rebind it at `chrome://extensions/shortcuts`.
+
 ## Data captured
 
 `source`, `source_id` (dedupe), `url`, `title`, `price`, `location`, `beds`,
